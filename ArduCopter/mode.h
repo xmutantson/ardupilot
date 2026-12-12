@@ -2008,6 +2008,11 @@ protected:
     float wp_bearing_deg() const override;
 
     uint32_t last_log_ms;   // system time of last time desired velocity was logging
+
+private:
+#if AP_AVOIDANCE_ENABLED
+    void avoid_velocity(Vector3f &vel_ned_ms);
+#endif
 };
 #endif
 
