@@ -13466,11 +13466,11 @@ class AutoTestCopter(vehicle_test_suite.TestSuite):
         self.takeoff(40, mode='GUIDED')
 
         def avoid_threat(threat_offset_up_m, expect_climb):
-            here = self.get_location()
+            here = self.mav.location()
             # test_adsb_send_threatening_adsb_message places the threat 10m
             # above the passed location; offset to get the requested height
             threat_loc = copy.copy(here)
-            threat_loc.offset_up_m(threat_offset_up_m - 10)
+            threat_loc.alt += threat_offset_up_m - 10
             start_alt = self.get_altitude(relative=True)
             self.test_adsb_send_threatening_adsb_message(threat_loc)
             self.wait_mode('AVOID_ADSB')
